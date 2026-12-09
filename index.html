@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Panel ringan untuk memantau database Velocity Customs.">
+  <title>VC Supabase Desk</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+  <script defer src="./assets/app.js"></script>
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">VC<span>.</span></div>
+      <p class="eyebrow">VELOCITY CUSTOMS / DATABASE</p>
+      <h1>Supabase Desk</h1>
+      <p class="muted">Panel database ringan. Masuk menggunakan akun Supabase yang sudah terdaftar.</p>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="email@domain.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Password akun">
+        <button class="primary full" type="submit" id="loginBtn">Masuk</button>
+      </form>
+      <p id="loginError" class="error" role="status"></p>
+      <p class="tiny muted">Akses data tetap mengikuti Row Level Security (RLS) Supabase.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">VC<span>.</span></span><div><b>SUPABASE DESK</b><small>VELOCITY CUSTOMS</small></div></div>
+      <nav>
+        <button class="nav-item active" data-view="overview"><span>▦</span> Ringkasan</button>
+        <button class="nav-item" data-view="tables"><span>▤</span> Table Explorer</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><i class="dot"></i><span>Project terhubung</span></div>
+        <button id="signOutBtn" class="ghost full">Keluar akun</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">VELOCITY CUSTOMS</p><h1 id="pageTitle">Ringkasan</h1></div>
+        <div class="user-chip"><span class="avatar">VC</span><span id="userLabel">Manager</span></div>
+      </header>
+
+      <section id="overviewView" class="view">
+        <div class="welcome">
+          <div><p class="eyebrow">DATABASE CONTROL PANEL</p><h2>Database lu, tanpa dashboard yang berat.</h2><p class="muted">Pantau tabel inti dan buka data yang dibutuhkan.</p></div>
+          <button id="refreshOverview" class="secondary">↻ Refresh</button>
+        </div>
+        <div id="metricGrid" class="metric-grid">
+          <article class="metric"><span>Total karyawan</span><strong>–</strong><small>employees</small></article>
+          <article class="metric"><span>Data setoran</span><strong>–</strong><small>deposits</small></article>
+          <article class="metric"><span>Data duty</span><strong>–</strong><small>duty_records</small></article>
+          <article class="metric"><span>Item inventaris</span><strong>–</strong><small>inventory</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><p class="eyebrow">PROJECT</p><h3>Status koneksi</h3></div><span class="status-pill"><i class="dot"></i> Connected</span></div>
+          <div class="project-info"><div><small>Project URL</small><b id="projectUrl"></b></div><div><small>Session</small><b id="sessionState">Memeriksa...</b></div><div><small>Hak akses aplikasi</small><b id="roleState">Memeriksa...</b></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><p class="eyebrow">QUICK ACCESS</p><h3>Tabel database</h3></div><button class="text-btn" data-goto="tables">Lihat semua →</button></div>
+          <div id="quickTables" class="quick-tables"></div>
+        </div>
+        <p class="tiny muted footnote">Panel ini hanya memakai Supabase Data API. Pengaturan project, SQL Editor, Auth user administration, dan konfigurasi billing tetap dilakukan dari Supabase Dashboard.</p>
+      </section>
+
+      <section id="tablesView" class="view hidden">
+        <div class="explorer-layout">
+          <div class="panel table-list-panel">
+            <div class="panel-head"><div><p class="eyebrow">PUBLIC SCHEMA</p><h3>Daftar tabel</h3></div></div>
+            <input id="tableSearch" class="search-input" type="search" placeholder="Cari tabel...">
+            <div id="tableList" class="table-list"></div>
+          </div>
+          <div class="panel data-panel">
+            <div class="panel-head data-head"><div><p class="eyebrow">TABLE EXPLORER</p><h3 id="selectedTable">Pilih tabel</h3><small id="tableDescription" class="muted">Maksimal 50 baris per tampilan.</small></div><button id="refreshTable" class="secondary" disabled>↻</button></div>
+            <input id="rowSearch" class="search-input" type="search" placeholder="Cari isi data..." disabled>
+            <div id="tableMeta" class="table-meta"></div>
+            <div id="dataArea" class="data-area"><div class="empty-state"><span>▤</span><b>Belum ada tabel dipilih</b><small>Pilih tabel di daftar sebelah kiri.</small></div></div>
+          </div>
+        </div>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+  </div>
+</body>
+</html>
